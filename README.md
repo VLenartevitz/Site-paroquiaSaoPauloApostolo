@@ -45,14 +45,17 @@ scripts/
 ## Configurando o Supabase (painel admin)
 
 1. Crie o projeto gratuitamente em supabase.com (região São Paulo)
-2. **Project Settings → API**: copie `Project URL` e `service_role key`
+2. **Project Settings → API Keys**: copie a `Project URL` e crie/copie uma
+   `Secret key` (começa com `sb_secret_`). Ela fica apenas no servidor.
 3. Copie `.env.example` → `.env.local` e preencha:
    - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `SUPABASE_SECRET_KEY`
 4. Rode o `schema.sql` (src/db/schema.sql) no **SQL Editor** do Supabase
-5. Sow o conteúdo: `npm run db:seed`
-6. Na Netlify: **Site configuration → Environment variables** → cadastre as
-   mesmas duas chaves e a `ADMIN_PASSWORD` (nunca as suba ao GitHub)
+5. Envie o conteúdo inicial: `npm run db:seed`
+6. Na Netlify: **Site configuration → Environment variables** → cadastre
+   `SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `ADMIN_PASSWORD` (nunca as suba ao
+   GitHub). A chave antiga `service_role` também funciona como
+   `SUPABASE_SERVICE_ROLE_KEY`.
 
 ## Painel /admin
 

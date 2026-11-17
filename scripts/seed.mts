@@ -2,7 +2,7 @@
  * Seed: sobe o conteúdo atual (src/data/) para a tabela `config` do Supabase.
  *
  * Uso:
- *   1) configure o .env.local com SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY
+ *   1) configure o .env.local com SUPABASE_URL e SUPABASE_SECRET_KEY
  *   2) npm run db:seed
  *
  * Pode ser executado quantas vezes quiser (usa upsert).
@@ -32,12 +32,12 @@ function env(nome: string): string | undefined {
   return undefined;
 }
 
-const url = env("SUPABASE_URL");
-const key = env("SUPABASE_SERVICE_ROLE_KEY");
+const url = env("SUPABASE_URL") ?? env("NEXT_PUBLIC_SUPABASE_URL");
+const key = env("SUPABASE_SECRET_KEY") ?? env("SUPABASE_SERVICE_ROLE_KEY");
 
 if (!url || !key) {
   console.error(
-    "✖ Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no arquivo .env.local",
+    "✖ Defina SUPABASE_URL e SUPABASE_SECRET_KEY no arquivo .env.local",
   );
   process.exit(1);
 }

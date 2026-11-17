@@ -14,7 +14,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { ADMIN_SENHA, NOME_COOKIE, senhaConfere, temSessao, tokenDeSessao } from "@/lib/admin";
+import { NOME_COOKIE, senhaConfere, temSessao, tokenDeSessao } from "@/lib/admin";
 import { clienteAdmin } from "@/lib/supabase";
 import { paroquia as padraoParoquia } from "@/data/paroquia";
 import type { InfoParoquia, DocumentoComunidades, DocumentoOracoes } from "@/lib/repositorio";
@@ -101,7 +101,7 @@ function slugDe(texto: string): string {
 async function salvarDocumento(chave: string, valor: unknown): Promise<string | null> {
   const cliente = clienteAdmin();
   if (!cliente) {
-    return "Banco (Supabase) nÃ£o configurado â€” defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no painel da Netlify. Nada foi salvo.";
+    return "Banco (Supabase) nÃ£o configurado â€” defina SUPABASE_URL e SUPABASE_SECRET_KEY no painel da Netlify. Nada foi salvo.";
   }
 
   const { error } = await cliente
@@ -186,7 +186,7 @@ export async function salvarParoquia(formData: FormData) {
  * HorÃ¡rios (missas, confissÃµes, programaÃ§Ã£o)
  * ============================================================ */
 
-function construirMissa(item: ItemBruto, i: number): Missa | null {
+function construirMissa(item: ItemBruto): Missa | null {
   const dia = item.dia?.trim();
   const horarios = (item.horarios ?? "")
     .split(/\r?\n/)

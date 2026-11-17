@@ -52,7 +52,7 @@ export default async function AdminHomePage({
           <strong>Banco (Supabase):</strong>{" "}
           {temBanco
             ? "conectado ✓ — edições aparecem no site"
-            : "não configurado — defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY para publicar edições"}
+            : "não configurado — defina SUPABASE_URL e SUPABASE_SECRET_KEY para publicar edições"}
         </div>
       </div>
 

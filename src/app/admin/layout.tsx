@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { temSessao } from "@/lib/admin";
 import { sair } from "./acoes";
 
@@ -67,12 +68,12 @@ export default async function AdminLayout({
       <main className="py-10">{children}</main>
 
       <footer className="mx-auto max-w-5xl px-4 pb-10 pt-4">
-        <a
+        <Link
           href="/"
           className="text-xs text-slate-400 underline-offset-2 hover:underline"
         >
           ↩ Ver o site
-        </a>
+        </Link>
       </footer>
     </div>
   );

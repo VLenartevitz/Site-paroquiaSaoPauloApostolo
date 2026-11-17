@@ -15,9 +15,8 @@ next-env.d.ts
 
 # Variáveis de ambiente (não versionar)
 .env
-.env*.local
-.env.development
-.env.production
+.env.*
+!.env.example
 
 # Logs
 npm-debug.log*
@@ -42,3 +41,7 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
+
+# Skills locais do agente, sem efeito no build do site
+.agents/
+skills-lock.json
